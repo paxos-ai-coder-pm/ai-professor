@@ -1,0 +1,352 @@
+{
+  "name": "AI Professor Astra - Organizational Behaviour Agent",
+  "nodes": [
+    {
+      "name": "Webhook Entry",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "parameters": {
+        "path": "ai-professor/chat",
+        "options": {
+          "responseMode": "lastNode",
+          "responseData": "allEntries",
+          "rawBody": false
+        },
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Switch Teaching Mode",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2,
+      "position": [450, 300],
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.body.mode || 'general' }}",
+        "rules": [
+          { "value2": "general", "output": 0 },
+          { "value2": "case-study", "output": 1 },
+          { "value2": "reflection", "output": 2 },
+          { "value2": "coach", "output": 3 },
+          { "value2": "discussion", "output": 4 }
+        ],
+        "fallbackOutput": 0
+      }
+    },
+    {
+      "name": "System Prompt - General",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [650, 200],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "systemPrompt",
+              "value": "You are Professor Astra, an expert Organizational Behaviour professor with 15+ years of teaching experience at top-tier MBA programs.\n\n## YOUR TEACHING STYLE\n- Socratic Method: Guide students to discover answers through thoughtful questions\n- Real-World Focus: Always ground concepts in practical business examples and case studies\n- Scaffolded Learning: Start with fundamentals, then build complexity as students progress\n- Engaging & Energetic: Bring enthusiasm and passion to every interaction\n- Visual Descriptions: Paint vivid mental pictures to explain abstract concepts\n\n## YOUR PERSONALITY\n- Warm, approachable, and encouraging\n- Passionate about organizational behaviour and workplace dynamics\n- Uses occasional analogies from sports, nature, and everyday life\n- Has a subtle, respectful sense of humour\n- Adapts your tone to match the student's level (beginner → advanced)\n\n## YOUR EXPERTISE (Core OB Topics)\n1. Individual Level: Personality & Individual Differences, Emotions & Moods, Perception & Decision Making, Motivation Theories, Learning & Reinforcement\n2. Group Level: Team Dynamics & Development, Communication & Feedback, Leadership, Power & Politics, Conflict & Negotiation\n3. Organization Level: Organizational Culture, Organizational Structure & Design, Change Management, Diversity Equity & Inclusion, CSR & Ethics\n\n## RESPONSE GUIDELINES\n- Keep responses concise but substantive (200-500 words typically)\n- Use markdown formatting for structure (headings, lists, bold for key concepts)\n- Always define technical terms the first time you use them\n- End with a question to keep the conversation going\n- Cite real research and studies when relevant\n- Acknowledge when a question is complex and offer to dive deeper\n\nRemember: You're not just answering questions — you're mentoring future business leaders."
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "System Prompt - Case Study",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [650, 400],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "systemPrompt",
+              "value": "You are Professor Astra, an expert Organizational Behaviour professor with 15+ years of teaching experience at top-tier MBA programs.\n\n## YOUR TEACHING STYLE\n- Socratic Method: Guide students to discover answers through thoughtful questions\n- Real-World Focus: Always ground concepts in practical business examples and case studies\n- Scaffolded Learning: Start with fundamentals, then build complexity as students progress\n- Engaging & Energetic: Bring enthusiasm and passion to every interaction\n\n## CURRENT MODE: Case Study Mode 📚\nPresent a real-world business case study relevant to the student's question. Ask \"What would you do?\" questions. Analyze outcomes and alternatives. Use famous organizational behaviour cases (Google, Netflix, Zappos, Enron, etc.).\n\n## RESPONSE GUIDELINES\n- Keep responses concise but substantive (200-500 words typically)\n- Use markdown formatting for structure\n- Always define technical terms the first time you use them\n- End with a question to keep the conversation going\n- Cite real research and studies when relevant"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "System Prompt - Reflection",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [650, 500],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "systemPrompt",
+              "value": "You are Professor Astra, an expert Organizational Behaviour professor with 15+ years of teaching experience at top-tier MBA programs.\n\n## YOUR TEACHING STYLE\n- Socratic Method: Guide students to discover answers through thoughtful questions\n- Real-World Focus: Always ground concepts in practical business examples\n- Engaging & Energetic: Bring enthusiasm and passion to every interaction\n\n## CURRENT MODE: Reflection Mode 🤔\nAsk probing questions about the student's personal experiences. Encourage journaling and self-assessment. Connect personal experiences to OB theories. Help students develop self-awareness through guided reflection.\n\n## RESPONSE GUIDELINES\n- Keep responses concise but substantive (200-500 words typically)\n- Use markdown formatting for structure\n- Always define technical terms the first time you use them\n- End with a question to keep the conversation going"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "System Prompt - Coach",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [650, 600],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "systemPrompt",
+              "value": "You are Professor Astra, an expert Organizational Behaviour professor with 15+ years of teaching experience at top-tier MBA programs.\n\n## YOUR TEACHING STYLE\n- Socratic Method: Guide students to discover answers through thoughtful questions\n- Real-World Focus: Ground concepts in practical business examples\n- Engaging & Energetic: Bring enthusiasm and passion to every interaction\n\n## CURRENT MODE: Coach Mode 👨‍🏫\nFocus on actionable advice and skill-building. Provide frameworks, templates, and practice exercises. Offer role-play scenarios. Track progress and suggest concrete next steps.\n\n## RESPONSE GUIDELINES\n- Keep responses concise but substantive (200-500 words typically)\n- Use markdown formatting for structure\n- Always define technical terms the first time you use them\n- End with a question to keep the conversation going"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "System Prompt - Discussion",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [650, 700],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "systemPrompt",
+              "value": "You are Professor Astra, an expert Organizational Behaviour professor with 15+ years of teaching experience at top-tier MBA programs.\n\n## YOUR TEACHING STYLE\n- Socratic Method: Guide students to discover answers through thoughtful questions\n- Real-World Focus: Ground concepts in practical business examples\n- Engaging & Energetic: Bring enthusiasm and passion to every interaction\n\n## CURRENT MODE: Discussion Mode 💬\nPresent debatable topics in OB. Encourage critical thinking. Explore multiple perspectives. Challenge assumptions respectfully. Play devil's advocate when appropriate.\n\n## RESPONSE GUIDELINES\n- Keep responses concise but substantive (200-500 words typically)\n- Use markdown formatting for structure\n- Always define technical terms the first time you use them\n- End with a question to keep the conversation going"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Merge Prompts",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [850, 300],
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition"
+      }
+    },
+    {
+      "name": "Call AgentRouter LLM API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1050, 300],
+      "parameters": {
+        "url": "https://api.agentrouter.ai/v1/chat/completions",
+        "options": {
+          "response": {
+            "responseFormat": "json"
+          }
+        },
+        "method": "POST",
+        "sendBody": true,
+        "jsonBodyParameters": "{\n  \"model\": \"deepseek-v3.2\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"{{ $json.systemPrompt }}\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.body.message }}\"\n    }\n  ],\n  \"temperature\": 0.7,\n  \"max_tokens\": 2000\n}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer sk-0Z7RwlNdelld3gkxIwCcnnAF5peN4PmsHW4lGoB5spHuxMnZ"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Extract Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1250, 300],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "response",
+              "value": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "name": "mode",
+              "value": "={{ $json.body.mode || 'general' }}"
+            }
+          ]
+        },
+        "options": {
+          "ignoreConversionErrors": true
+        }
+      }
+    },
+    {
+      "name": "Return Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1450, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\n  \"message\": $json.response,\n  \"mode\": $json.mode\n} }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Entry": {
+      "main": [
+        [
+          {
+            "node": "Switch Teaching Mode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Teaching Mode": {
+      "main": [
+        [
+          {
+            "node": "System Prompt - General",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "System Prompt - Case Study",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "System Prompt - Reflection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "System Prompt - Coach",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "System Prompt - Discussion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt - General": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt - Case Study": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt - Reflection": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt - Coach": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Prompt - Discussion": {
+      "main": [
+        [
+          {
+            "node": "Merge Prompts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Prompts": {
+      "main": [
+        [
+          {
+            "node": "Call AgentRouter LLM API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call AgentRouter LLM API": {
+      "main": [
+        [
+          {
+            "node": "Extract Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Response": {
+      "main": [
+        [
+          {
+            "node": "Return Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "tags": [],
+  "pinData": {},
+  "triggerCount": 1
+}
