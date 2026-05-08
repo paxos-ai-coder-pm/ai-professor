@@ -30,8 +30,33 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# SECURITY: Environment files containing secrets - NEVER COMMIT THESE
 .env*
+.env.local
+.env.development
+.env.production
+.env.test
+.env.example
+.env.sample
+.env.template
+.env.backup
+.env.old
+.env.bak
+.env.*.local
+.env.*.bak
+
+# API keys and secrets
+*.key
+*.pem
+*.crt
+*.cert
+id_rsa
+id_dsa
+*.priv
+secret*
+credentials*
+config.json
+config.local.json
 
 # vercel
 .vercel
